@@ -21,13 +21,15 @@ public class ShoppingCartService {
     }
 
     //Building additional shopping carts / getByUserID in ShoppingCartRepo
+    //GET building cart with product details
     public ShoppingCart getByUserId(int userID) {
+        //New Cart
         ShoppingCart pokemartCart = new ShoppingCart();
-        //matching db with product info
+        //Matching db with product info
         List<CartItem> pokemartStoreRows = shoppingCartRepository.findByUserId(userID);
 
-        for (CartItem pokemartStoreRow : pokemartStoreRows)
-        {
+        for (CartItem pokemartStoreRow : pokemartStoreRows) {
+            //Grabbing product info for a product lookup
             Product pokemartProduct = productService.getById(pokemartStoreRow.getProductId());
             if (pokemartProduct != null) {
                 ShoppingCartItem pokemartItem = new ShoppingCartItem();
@@ -37,7 +39,31 @@ public class ShoppingCartService {
             }
         }
         return pokemartCart;
+    }
+
+    //POST adding products/adding additional quantity of products
+    public ShoppingCart addingProduct(int userID, int productID, int quantity) {
+        CartItem pokemartStoreRow = shoppingCartRepository.
+                findByUserIdAndProductId(userID, productID);
+        //if has 1 add 1+ quantity
+        if (pokemartStoreRow != null)
+        {
+            pokemartStoreRow.setQuantity(pokemartStoreRow.getQuantity() + 1);
+            shoppingCartRepository.save(pokemartStoreRow);
+        }
+        else{
+            CartItem newPokemartStoreRow = new CartItem();
+            newPokemartStoreRow.setUserId(userID);
+            newPokemartStoreRow.setProductId(productID);
+            newPokemartStoreRow.setQuantity(1);
+            shoppingCartRepository.save(newPokemartStoreRow);
+        }
+        // Returning full updated shopping cart
+        ShoppingCart pokemartCart = getByUserId(userID);
+        return pokemartCart;
 
     }
+
+
 }
 

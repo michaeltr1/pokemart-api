@@ -6,6 +6,7 @@ import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -40,7 +41,7 @@ public class ShoppingCartService {
         }
         return pokemartCart;
     }
-
+    @Transactional
     //POST adding products/adding additional quantity of products
     public ShoppingCart addingProduct(int userID, int productID, int quantity) {
         CartItem pokemartStoreRow = shoppingCartRepository.
@@ -63,7 +64,27 @@ public class ShoppingCartService {
         return pokemartCart;
 
     }
+    @Transactional
+    //PUT
+    public ShoppingCart updateProductQuantity(int userID, int productID, int quantity) {
+        CartItem pokemartStoreRow = shoppingCartRepository.
+                findByUserIdAndProductId(userID, productID);
+        //update it only if items already in cart
+        if (pokemartStoreRow != null) {
+        if (quantity <= 0)
+        { shoppingCartRepository.delete(pokemartStoreRow); }
+        else{
+            pokemartStoreRow.setQuantity(quantity);
+            shoppingCartRepository.save(pokemartStoreRow);
+        }
+    }
+    ShoppingCart pokemartCart = getByUserId(userID);
+        return pokemartCart;
+}
+    @Transactional
+    //DELETE
+    public ShoppingCart deletePokemartProductFromCart(int userID, int productID, int quantity) {
 
-
+    }
 }
 

@@ -44,7 +44,7 @@ public class ShoppingCartService {
 
     @Transactional
     //POST adding products/adding additional quantity of products
-    public ShoppingCart addingProduct(int userID, int productID, int quantity) {
+    public ShoppingCart addProduct(int userID, int productID) {
         CartItem pokemartStoreRow = shoppingCartRepository.
                 findByUserIdAndProductId(userID, productID);
         //if has 1 add 1+ quantity

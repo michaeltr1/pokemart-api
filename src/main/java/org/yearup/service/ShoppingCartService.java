@@ -84,7 +84,7 @@ public class ShoppingCartService {
 
     @Transactional
     //DELETE
-    public ShoppingCart deletePokemartProductFromCart(int userID, int productID, int quantity) {
+    public ShoppingCart deletePokemartProductFromCart(int userID) {
         List<CartItem> pokemartStoreRows = shoppingCartRepository.findByUserId(userID);
         shoppingCartRepository.deleteAll(pokemartStoreRows);
 

@@ -41,18 +41,17 @@ public class ShoppingCartService {
         }
         return pokemartCart;
     }
+
     @Transactional
     //POST adding products/adding additional quantity of products
     public ShoppingCart addingProduct(int userID, int productID, int quantity) {
         CartItem pokemartStoreRow = shoppingCartRepository.
                 findByUserIdAndProductId(userID, productID);
         //if has 1 add 1+ quantity
-        if (pokemartStoreRow != null)
-        {
+        if (pokemartStoreRow != null) {
             pokemartStoreRow.setQuantity(pokemartStoreRow.getQuantity() + 1);
             shoppingCartRepository.save(pokemartStoreRow);
-        }
-        else{
+        } else {
             CartItem newPokemartStoreRow = new CartItem();
             newPokemartStoreRow.setUserId(userID);
             newPokemartStoreRow.setProductId(productID);
@@ -64,6 +63,7 @@ public class ShoppingCartService {
         return pokemartCart;
 
     }
+
     @Transactional
     //PUT
     public ShoppingCart updateProductQuantity(int userID, int productID, int quantity) {
@@ -71,20 +71,24 @@ public class ShoppingCartService {
                 findByUserIdAndProductId(userID, productID);
         //update it only if items already in cart
         if (pokemartStoreRow != null) {
-        if (quantity <= 0)
-        { shoppingCartRepository.delete(pokemartStoreRow); }
-        else{
-            pokemartStoreRow.setQuantity(quantity);
-            shoppingCartRepository.save(pokemartStoreRow);
+            if (quantity <= 0) {
+                shoppingCartRepository.delete(pokemartStoreRow);
+            } else {
+                pokemartStoreRow.setQuantity(quantity);
+                shoppingCartRepository.save(pokemartStoreRow);
+            }
         }
-    }
-    ShoppingCart pokemartCart = getByUserId(userID);
+        ShoppingCart pokemartCart = getByUserId(userID);
         return pokemartCart;
-}
+    }
+
     @Transactional
     //DELETE
     public ShoppingCart deletePokemartProductFromCart(int userID, int productID, int quantity) {
+        List<CartItem> pokemartStoreRows = shoppingCartRepository.findByUserId(userID);
+        shoppingCartRepository.deleteAll(pokemartStoreRows);
 
+        return new ShoppingCart();
     }
 }
 

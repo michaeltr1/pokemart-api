@@ -59,6 +59,8 @@ public class ProductService
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
 
+        //Bug #2 did not add stock setting
+        existing.setStock(product.getStock());
         return productRepository.save(existing);
     }
 

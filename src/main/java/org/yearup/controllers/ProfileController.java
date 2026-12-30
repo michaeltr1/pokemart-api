@@ -1,18 +1,15 @@
 package org.yearup.controllers;
 import org.springframework.security.access.prepost.PreAuthorize;
-
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Profile;
 import org.yearup.models.User;
 import org.yearup.service.ProfileService;
 import org.yearup.service.UserService;
-
 import java.security.Principal;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.yearup.service.ProfileService;
+
 
 @RestController
 @RequestMapping("/profile")

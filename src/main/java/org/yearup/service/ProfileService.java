@@ -26,6 +26,15 @@ public class ProfileService {
         return profileRepository.findById(userId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found"));
     }
+    public Profile update(int userId, Profile profile) {
+        //if its not there say not found
+        if (!profileRepository.existsById(userId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found");
 
+        }
+        //save a new profile
+        profile.setUserId(userId);
+        return profileRepository.save(profile);
+    }
 
 }

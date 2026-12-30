@@ -39,7 +39,7 @@ public class ShoppingCartController {
         // use the shoppingCartService to get all items in the cart and return the cart
         int userId = user.getId();
 
-        return null;
+        return shoppingCartService.getByUserId(userId);
     }
 
     // POST method to add a product to the cart

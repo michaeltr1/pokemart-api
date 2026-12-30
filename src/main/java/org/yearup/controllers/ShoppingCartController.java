@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.yearup.models.ShoppingCart;
@@ -28,33 +29,32 @@ public class ShoppingCartController
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
     }
-    //
+    //now
+    @GetMapping
+    public ShoppingCart getCart(Principal principal) {
+        {
+            // GET the currently logged in username
+            String userName = principal.getName();
+            // find database user by username
+            User user =userService.getByUserName(userName);
+            // use the shoppingCartService to get all items in the cart and return the cart
+            int userId = user.getId();
+
+            return null;
+            }
+
+            // add a POST method to add a product to the cart - the url should be
+            // https://localhost:8080/cart/products/15  (15 is the productId to be added)
+            // return the updated cart with status 201 Created
 
 
-    // each method in this controller requires a Principal object as a parameter
-    public ShoppingCart getCart(Principal principal)
-    {
-        // get the currently logged in username
-        String userName = principal.getName();
-        // find database user by username
-        User user = userService.getByUserName(userName);
-        int userId = user.getId();
-
-        // use the shoppingCartService to get all items in the cart and return the cart
-        return null;
-    }
-
-    // add a POST method to add a product to the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // return the updated cart with status 201 Created
+            // add a PUT method to update an existing product in the cart - the url should be
+            // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
+            // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
 
-    // add a PUT method to update an existing product in the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+            // add a DELETE method to clear all products from the current users cart
+            // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
 
-
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
-
-}
+        }
+    }}

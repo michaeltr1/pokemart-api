@@ -3,11 +3,12 @@ package org.yearup.controllers;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
-
+import org.yearup.models.ShoppingCartItem;
 import java.security.Principal;
 
 // convert this class to a REST controller
@@ -55,11 +56,20 @@ public class ShoppingCartController
         return shoppingCartService.addProduct(userId, productId);
     }
 
-
-
-
-
             // add a PUT method to update an existing product in the cart - the url should be
+        @PutMapping ("/products/{productId}")
+        public ShoppingCart updateProduct(@PathVariable int productId,
+            //info being sent through requestBody
+            @RequestBody ShoppingCartItem item, Principal principal) {
+            String userName = principal.getName();
+            User user = userService.getByUserName(userName);
+            int userId = user.getId();
+
+            return shoppingCartService.updateProductQuantity(userId, productId, item.getQuantity());
+
+        }
+
+
             // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
             // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 

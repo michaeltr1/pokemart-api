@@ -13,10 +13,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order {
     @Entity
     @Table(name = "orders")
-    public class Orders {
+    public class Order{
         //for sql key
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -49,7 +48,7 @@ public class Order {
         private List<OrderLineItem> lineItems = new ArrayList<>();
 
         //when someone checks out it uses this to create the new order
-        public Orders() {
+        public Order() {
         }
 
         public void addLineItem(OrderLineItem lineItem) {
@@ -129,4 +128,4 @@ public class Order {
             this.lineItems = lineItems;
         }
     }
-}
+

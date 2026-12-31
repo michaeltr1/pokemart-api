@@ -11,7 +11,6 @@ import org.yearup.service.UserService;
 import org.yearup.models.ShoppingCartItem;
 import java.security.Principal;
 
-// convert this class to a REST controller
 @RestController
 @RequestMapping("/cart")
 @CrossOrigin
@@ -28,7 +27,6 @@ public class ShoppingCartController {
         this.userService = userService;
     }
 
-    //now
     @GetMapping
     public ShoppingCart getCart(Principal principal) {
 
@@ -56,7 +54,7 @@ public class ShoppingCartController {
         return shoppingCartService.addProduct(userId, productId);
     }
 
-    // add a PUT method to update an existing product in the cart - the url should be
+    // added a PUT method to update an existing product in the cart
     @PutMapping("/products/{productId}")
     public ShoppingCart updateProduct(@PathVariable int productId,
                                       //info being sent through requestBody

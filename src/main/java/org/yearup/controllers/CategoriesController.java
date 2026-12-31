@@ -13,14 +13,13 @@ import org.yearup.service.ProductService;
 
 import java.util.List;
 
-// add the annotations to make this a REST controller
+
 @RestController
 @RequestMapping("/categories")
 //browser connect
 @CrossOrigin
-// add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
-// add annotation to allow cross site origin requests
+
+
 public class CategoriesController {
     private CategoryService categoryService;
     private ProductService productService;
@@ -31,7 +30,7 @@ public class CategoriesController {
         this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
+
     @GetMapping
     public List<Category> getAll() {
         // find and return all categories
@@ -39,7 +38,7 @@ public class CategoriesController {
     }
 
 
-    // add the appropriate annotation for a get action
+
     @GetMapping("/{id}")
     public Category getById(@PathVariable int id) {
         // get the category by id
@@ -51,34 +50,26 @@ public class CategoriesController {
 
     }
 
-
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
     @GetMapping("{categoryId}/products")
-
     public List<Product> getProductsById(@PathVariable int categoryId) {
         // get a list of product by categoryId
         return productService.listByCategoryId(categoryId);
 
     }
 
-    // add annotation to call this method for a POST action
     @PostMapping
-    // add annotation to ensure that only an ADMIN can call this function
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         //Let categoryService save new categories in mysql
         Category newCategory = categoryService.create(category);
-        // insert the category and return it with status 201 Created
         return ResponseEntity.status(HttpStatus.CREATED).body(newCategory);
     }
 
-    // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     @PutMapping("/{id}")
-    // add annotation to ensure that only an ADMIN can call this function
+    // added annotation to ensure that only an ADMIN can call this function
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category) {
-        // update the category by id and return the updated category (200 OK)
+        // updated the category by id and return the updated category (200 OK)
         if (categoryService.getById(id) == null) {   //404 here if not found
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
@@ -90,8 +81,8 @@ public class CategoriesController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    // add annotation to call this method for a DELETE action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    // added annotation to call this method for a DELETE action
+    // added annotation to ensure that only an ADMIN can call this function
     public ResponseEntity<Void> deleteCategory(@PathVariable int id) {
         Category category = categoryService.getById(id);
         if (category == null) {
